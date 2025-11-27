@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plano de Negócios: CB Play</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container { height: 350px; }
+        }
+        .step-card { transition: all 0.3s ease; }
+        .step-card:hover { transform: translateY(-2px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+        .active-tab { border-bottom: 2px solid #ea580c; color: #ea580c; font-weight: 600; }
+        .inactive-tab { color: #57534e; }
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: #e7e5e4;
+            z-index: 0;
+        }
+        @media (max-width: 768px) {
+            .timeline-line { left: 20px; }
+        }
+    </style>
+    <!-- Chosen Palette: Warm Neutrals & Terracotta (Background: Stone-50, Text: Stone-800, Accent: Orange-600/Amber-500) -->
+    <!-- Application Structure Plan: The app is designed as a "Strategic Dashboard". It flows logically from the Abstract Concept -> Specific Niche Selection (Strategy) -> Technical Execution (Architecture) -> Financial Viability (Calculator) -> Execution Timeline. This structure was chosen to guide the user from the "Big Idea" down to the "Monday Morning Tasks", allowing them to simulate different business models (Options A, B, C) to see how the revenue and tech needs shift. -->
+    <!-- Visualization & Content Choices: 
+         1. Niche Comparator: Uses interactive cards and a dynamic Radar Chart (Chart.js) to compare "Effort", "Scale", "Monetization", and "Tech Complexity" for each niche option. Justification: Helps the entrepreneur visualize trade-offs.
+         2. Tech Stack Flow: Uses a CSS Grid layout with connectors to show data flow without SVGs. Goal: Demystify the "White Hat" legal structure (Backend -> API -> Frontend).
+         3. Revenue Calculator: Interactive inputs for the "Local Ads" model. Goal: Demonstrate the tangible value of the "Campo Belo Digital" option.
+         4. Timeline: A vertical interactive list. Goal: Break down the 30-day launch into digestible weekly chunks.
+         CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</head>
+<body class="bg-stone-50 text-stone-800">
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="text-xl font-bold tracking-tight text-stone-900">CB Play <span class="text-orange-600 text-sm font-normal uppercase ml-1">Business Plan</span></div>
+            <div class="hidden md:flex space-x-6 text-sm font-medium">
+                <button onclick="scrollToSection('concept')" class="hover:text-orange-600 transition">Conceito</button>
+                <button onclick="scrollToSection('niches')" class="hover:text-orange-600 transition">Nichos</button>
+                <button onclick="scrollToSection('tech')" class="hover:text-orange-600 transition">Tecnologia</button>
+                <button onclick="scrollToSection('finance')" class="hover:text-orange-600 transition">Financeiro</button>
+                <button onclick="scrollToSection('roadmap')" class="hover:text-orange-600 transition">Roadmap</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="max-w-4xl mx-auto px-4 pt-16 pb-12 text-center">
+        <div class="inline-block px-3 py-1 mb-4 text-xs font-semibold tracking-wider text-orange-600 uppercase bg-orange-100 rounded-full">Estratégia White Hat</div>
+        <h1 class="text-4xl md:text-5xl font-bold text-stone-900 mb-6 leading-tight">O Agregador de Nicho Inteligente</h1>
+        <p class="text-xl text-stone-600 mb-8 max-w-2xl mx-auto">
+            Missão: Levar o melhor conteúdo para a palma da mão, sem ruído. Não somos uma "Netflix Pirata". Somos um Hub de Curadoria Premium utilizando tecnologia para organizar o caos da internet.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-left mt-12">
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-100">
+                <div class="text-2xl mb-2">⚖️</div>
+                <h3 class="font-bold mb-2">100% Legal</h3>
+                <p class="text-sm text-stone-500">Uso de APIs oficiais e Embeds. Sem risco de copyright.</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-100">
+                <div class="text-2xl mb-2">🎯</div>
+                <h3 class="font-bold mb-2">Baixo Custo</h3>
+                <p class="text-sm text-stone-500">Backend em Python/Free Tier. Sem custos de hospedagem de vídeo.</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-100">
+                <div class="text-2xl mb-2">💎</div>
+                <h3 class="font-bold mb-2">Valor na Curadoria</h3>
+                <p class="text-sm text-stone-500">O produto é a organização, não o vídeo em si.</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 pb-20 space-y-24">
+
+        <!-- Section: Strategic Niches -->
+        <section id="niches" class="scroll-mt-24">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold text-stone-900 mb-4">Selecione Seu Caminho Estratégico</h2>
+                <p class="text-stone-600 max-w-3xl">
+                    Para garantir alta escala e baixo custo operacional, identificamos três caminhos viáveis. 
+                    Explore as opções abaixo para ver a análise comparativa de esforço, monetização e público-alvo. 
+                    A escolha do nicho define toda a engenharia subsequente.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Niche Selectors -->
+                <div class="lg:col-span-4 space-y-4">
+                    <button onclick="selectNiche('A')" id="btn-niche-A" class="w-full text-left p-4 rounded-lg border-2 border-stone-200 hover:border-orange-400 transition bg-white group">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="font-bold text-lg group-hover:text-orange-600">Opção A: Hiperlocal</span>
+                            <span class="text-xl">🏘️</span>
+                        </div>
+                        <p class="text-sm text-stone-500">O "Campo Belo Digital". Notícias, eventos e comércio local.</p>
+                    </button>
+
+                    <button onclick="selectNiche('B')" id="btn-niche-B" class="w-full text-left p-4 rounded-lg border-2 border-transparent bg-white shadow-sm hover:border-orange-400 transition group">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="font-bold text-lg group-hover:text-orange-600">Opção B: Cineclube</span>
+                            <span class="text-xl">🧠</span>
+                        </div>
+                        <p class="text-sm text-stone-500">Filosofia e Domínio Público. Curadoria intelectual premium.</p>
+                    </button>
+
+                    <button onclick="selectNiche('C')" id="btn-niche-C" class="w-full text-left p-4 rounded-lg border-2 border-transparent bg-white shadow-sm hover:border-orange-400 transition group">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="font-bold text-lg group-hover:text-orange-600">Opção C: Religioso</span>
+                            <span class="text-xl">🙏</span>
+                        </div>
+                        <p class="text-sm text-stone-500">Hub Gospel/Católico. Alta escala e segurança familiar.</p>
+                    </button>
+                </div>
+
+                <!-- Interactive Details & Chart -->
+                <div class="lg:col-span-8 bg-white p-6 rounded-xl shadow-lg border border-stone-100">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <h3 id="niche-title" class="text-2xl font-bold text-stone-800 mb-2">Selecione uma Opção</h3>
+                            <p id="niche-desc" class="text-stone-600 mb-4 text-sm leading-relaxed">Clique nos botões à esquerda para ver os detalhes da estratégia.</p>
+                            
+                            <div class="space-y-3 mt-6">
+                                <div class="bg-stone-50 p-3 rounded border-l-4 border-orange-500">
+                                    <span class="text-xs font-bold uppercase text-stone-400 block">Monetização Principal</span>
+                                    <span id="niche-money" class="font-medium text-stone-800">-</span>
+                                </div>
+                                <div class="bg-stone-50 p-3 rounded border-l-4 border-blue-500">
+                                    <span class="text-xs font-bold uppercase text-stone-400 block">Diferencial</span>
+                                    <span id="niche-diff" class="font-medium text-stone-800">-</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Radar Chart Container -->
+                        <div class="flex flex-col justify-center items-center">
+                             <div class="chart-container">
+                                <canvas id="nicheRadarChart"></canvas>
+                            </div>
+                            <p class="text-xs text-center text-stone-400 mt-2">Comparativo de Atributos Estratégicos</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Technical Architecture -->
+        <section id="tech" class="scroll-mt-24">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold text-stone-900 mb-4">Engenharia "White Hat" (Stack Legal)</h2>
+                <p class="text-stone-600 max-w-3xl">
+                    O segredo deste modelo de negócios é a arquitetura técnica. Não hospedamos arquivos pesados (vídeos), o que reduz o custo para quase zero e elimina riscos legais. 
+                    Abaixo, visualize como os dados fluem do provedor original até o usuário final através da sua curadoria.
+                </p>
+            </div>
+
+            <div class="bg-slate-900 text-white rounded-xl p-8 shadow-2xl overflow-hidden relative">
+                <!-- Simple Diagram Layout -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10">
+                    
+                    <!-- Backend -->
+                    <div class="border border-slate-700 bg-slate-800 p-6 rounded-lg text-center relative group hover:border-orange-500 transition cursor-help">
+                        <div class="text-4xl mb-3">🧠</div>
+                        <h3 class="font-bold text-lg text-orange-400">O Cérebro</h3>
+                        <p class="text-sm font-mono text-slate-400 mt-1">Python (Django/FastAPI)</p>
+                        <ul class="text-xs text-slate-300 mt-4 text-left space-y-2 list-disc list-inside">
+                            <li>Gerencia Usuários</li>
+                            <li>Catálogo de Links</li>
+                            <li>Hospedagem AWS Free/Heroku</li>
+                        </ul>
+                    </div>
+
+                    <!-- The Magic (API) -->
+                    <div class="flex flex-col justify-center items-center">
+                        <div class="hidden md:block w-full h-1 bg-slate-700 absolute top-1/2 -z-10 transform -translate-y-1/2"></div>
+                        <div class="border border-slate-700 bg-slate-800 p-6 rounded-lg text-center relative z-20 group hover:border-blue-500 transition cursor-help w-full">
+                            <div class="text-4xl mb-3">🔌</div>
+                            <h3 class="font-bold text-lg text-blue-400">A Mágica</h3>
+                            <p class="text-sm font-mono text-slate-400 mt-1">YouTube Data API v3</p>
+                            <div class="mt-4 bg-slate-900 p-3 rounded text-xs text-left font-mono text-green-400">
+                                > GET /embed_url<br>
+                                > Status: 200 OK<br>
+                                > Legal: ✅ Verified
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Frontend -->
+                    <div class="border border-slate-700 bg-slate-800 p-6 rounded-lg text-center relative group hover:border-purple-500 transition cursor-help">
+                        <div class="text-4xl mb-3">📱</div>
+                        <h3 class="font-bold text-lg text-purple-400">A Face</h3>
+                        <p class="text-sm font-mono text-slate-400 mt-1">Flutter & HTML5</p>
+                        <ul class="text-xs text-slate-300 mt-4 text-left space-y-2 list-disc list-inside">
+                            <li>App Único (iOS/Android)</li>
+                            <li>Embed Player Nativo</li>
+                            <li>Interface Limpa (Sem Shorts)</li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="text-center text-slate-500 text-xs mt-8">Passe o mouse sobre os blocos para ver detalhes da stack.</p>
+            </div>
+        </section>
+
+        <!-- Section: Financial Projections -->
+        <section id="finance" class="scroll-mt-24">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold text-stone-900 mb-4">Simulação Financeira</h2>
+                <p class="text-stone-600 max-w-3xl">
+                    Utilize a calculadora abaixo para estimar a receita baseada no modelo "Campo Belo Digital" (Opção A), que possui a monetização mais previsível através da venda de espaço publicitário local. O modelo é baseado em volume e recorrência.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+                <!-- Calculator -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200">
+                    <h3 class="font-bold text-lg mb-6">Calculadora de Receita Local</h3>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium text-stone-700 mb-2">Número de Anunciantes Locais</label>
+                            <input type="range" id="advertisers" min="0" max="100" value="20" class="w-full h-2 bg-stone-200 rounded-lg appearance-none cursor-pointer accent-orange-600">
+                            <div class="flex justify-between text-xs text-stone-500 mt-1">
+                                <span>0</span>
+                                <span id="advertisers-val" class="font-bold text-orange-600 text-base">20</span>
+                                <span>100</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-stone-700 mb-2">Valor Mensal por Banner (R$)</label>
+                            <input type="number" id="price" value="100" class="w-full p-2 border border-stone-300 rounded focus:ring-2 focus:ring-orange-200 focus:outline-none">
+                        </div>
+
+                        <div class="pt-4 border-t border-stone-100">
+                            <p class="text-sm text-stone-500">Receita Mensal Estimada</p>
+                            <p class="text-4xl font-bold text-stone-800 mt-1">R$ <span id="total-revenue">2.000,00</span></p>
+                            <p class="text-xs text-stone-400 mt-2">*Excluindo receita variável de AdSense/Afiliados</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Distribution Chart -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200">
+                    <h3 class="font-bold text-lg mb-4 text-center">Breakdown de Receita Ideal</h3>
+                     <div class="chart-container">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                    <p class="text-xs text-center text-stone-400 mt-4">Mix de receita sugerido para estabilidade a longo prazo.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Roadmap -->
+        <section id="roadmap" class="scroll-mt-24">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold text-stone-900 mb-4">Plano de Ação: 30 Dias</h2>
+                <p class="text-stone-600 max-w-3xl">
+                    Este é um sprint tático para sair do zero ao lançamento (MVP). O foco não é a perfeição, mas a validação. A cada semana, uma entrega concreta.
+                </p>
+            </div>
+
+            <div class="relative">
+                <div class="timeline-line hidden md:block"></div>
+                
+                <div class="space-y-8 relative z-10">
+                    <!-- Week 1 -->
+                    <div class="md:flex items-center justify-between group">
+                        <div class="order-1 md:w-5/12 text-right pr-8 hidden md:block">
+                            <h3 class="font-bold text-xl text-stone-800">Semana 1: Branding</h3>
+                            <p class="text-sm text-stone-500 mt-1">Definição da identidade e registro.</p>
+                        </div>
+                        <div class="order-1 md:w-2/12 flex justify-center">
+                            <div class="w-10 h-10 bg-orange-600 rounded-full flex items-center justify-center text-white font-bold shadow-lg border-4 border-white">1</div>
+                        </div>
+                        <div class="order-1 md:w-5/12 pl-0 md:pl-8">
+                            <div class="bg-white p-5 rounded-lg border border-stone-200 step-card">
+                                <h3 class="font-bold text-lg md:hidden mb-2 text-orange-600">Semana 1: Branding</h3>
+                                <ul class="text-sm space-y-2 text-stone-600">
+                                    <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Escolher Nicho (A, B ou C)</li>
+                                    <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Registrar Domínio (.com.br)</li>
+                                    <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Criar Identidade Visual</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Week 2 -->
+                    <div class="md:flex items-center justify-between group">
+                        <div class="order-1 md:w-5/12 text-right pr-8 md:text-left md:pr-0 md:pl-8 hidden md:block md:order-3">
+                            <h3 class="font-bold text-xl text-stone-800">Semana 2: Curadoria</h3>
+                            <p class="text-sm text-stone-500 mt-1">O produto é a sua lista organizada.</p>
+                        </div>
+                        <div class="order-1 md:w-2/12 flex justify-center md:order-2">
+                            <div class="w-10 h-10 bg-white border-4 border-orange-600 rounded-full flex items-center justify-center text-stone-800 font-bold shadow-lg">2</div>
+                        </div>
+                        <div class="order-1 md:w-5/12 pl-0 md:pr-8 md:text-right md:order-1">
+                            <div class="bg-white p-5 rounded-lg border border-stone-200 step-card">
+                                <h3 class="font-bold text-lg md:hidden mb-2 text-orange-600">Semana 2: Curadoria</h3>
+                                <ul class="text-sm space-y-2 text-stone-600 inline-block text-left">
+                                    <li class="flex items-center"><span class="text-stone-400 mr-2">○</span> Listar 100 vídeos/canais essenciais</li>
+                                    <li class="flex items-center"><span class="text-stone-400 mr-2">○</span> Criar taxonomia (Categorias)</li>
+                                    <li class="flex items-center"><span class="text-stone-400 mr-2">○</span> Escrever sinopses autorais</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Week 3 -->
+                    <div class="md:flex items-center justify-between group">
+                        <div class="order-1 md:w-5/12 text-right pr-8 hidden md:block">
+                            <h3 class="font-bold text-xl text-stone-800">Semana 3: MVP Dev</h3>
+                            <p class="text-sm text-stone-500 mt-1">Código sujo, funcional e rápido.</p>
+                        </div>
+                        <div class="order-1 md:w-2/12 flex justify-center">
+                            <div class="w-10 h-10 bg-white border-4 border-stone-300 rounded-full flex items-center justify-center text-stone-400 font-bold shadow-lg">3</div>
+                        </div>
+                        <div class="order-1 md:w-5/12 pl-0 md:pl-8">
+                            <div class="bg-white p-5 rounded-lg border border-stone-200 step-card">
+                                <h3 class="font-bold text-lg md:hidden mb-2 text-orange-600">Semana 3: MVP Dev</h3>
+                                <ul class="text-sm space-y-2 text-stone-600">
+                                    <li class="flex items-center"><span class="text-stone-400 mr-2">○</span> Configurar ambiente Python/Django</li>
+                                    <li class="flex items-center"><span class="text-stone-400 mr-2">○</span> Integrar YouTube Data API</li>
+                                    <li class="flex items-center"><span class="text-stone-400 mr-2">○</span> Frontend simples (Listagem de embeds)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Week 4 -->
+                    <div class="md:flex items-center justify-between group">
+                        <div class="order-1 md:w-5/12 text-right pr-8 md:text-left md:pr-0 md:pl-8 hidden md:block md:order-3">
+                            <h3 class="font-bold text-xl text-stone-800">Semana 4: Launch</h3>
+                            <p class="text-sm text-stone-500 mt-1">Divulgação Low Profile e Feedback.</p>
+                        </div>
+                        <div class="order-1 md:w-2/12 flex justify-center md:order-2">
+                            <div class="w-10 h-10 bg-white border-4 border-stone-300 rounded-full flex items-center justify-center text-stone-400 font-bold shadow-lg">4</div>
+                        </div>
+                        <div class="order-1 md:w-5/12 pl-0 md:pr-8 md:text-right md:order-1">
+                            <div class="bg-white p-5 rounded-lg border border-stone-200 step-card">
+                                <h3 class="font-bold text-lg md:hidden mb-2 text-orange-600">Semana 4: Launch</h3>
+                                <ul class="text-sm space-y-2 text-stone-600 inline-block text-left">
+                                    <li class="flex items-center"><span class="text-stone-400 mr-2">○</span> Divulgação em grupos WhatsApp</li>
+                                    <li class="flex items-center"><span class="text-stone-400 mr-2">○</span> Instalar Google Analytics</li>
+                                    <li class="flex items-center"><span class="text-stone-400 mr-2">○</span> Validar retenção de usuários</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA/Footer -->
+        <footer class="bg-stone-900 text-stone-300 py-12 rounded-xl text-center">
+            <h2 class="text-2xl font-bold text-white mb-4">Pronto para começar?</h2>
+            <p class="mb-8 max-w-lg mx-auto">A beleza deste modelo está na execução rápida. Você não precisa criar conteúdo, apenas organizá-lo melhor que qualquer outra pessoa.</p>
+            <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="bg-orange-600 text-white px-8 py-3 rounded-lg font-bold hover:bg-orange-700 transition">Revisar Plano</button>
+        </footer>
+
+    </main>
+
+    <script>
+        // --- Data & State ---
+        const niches = {
+            'A': {
+                title: 'Opção A: O "Campo Belo Digital" (Hiperlocal)',
+                desc: 'Um app que agrega notícias locais, transmissões ao vivo de eventos da cidade, câmaras municipais e podcasts da região. Funciona como um "Jornal Digital em Vídeo".',
+                money: 'Anúncios Locais (Padarias, Farmácias) + AdSense',
+                diff: 'Conteúdo que a Netflix não tem: O que acontece no seu bairro.',
+                data: [90, 40, 60, 30] // Effort, Scale, Monetization Potential, Tech Difficulty
+            },
+            'B': {
+                title: 'Opção B: O "Cineclube Filosófico" (Seu DNA)',
+                desc: 'Streaming focado em filmes de Domínio Público e aulas de filosofia (Creative Commons). Curadoria intelectual para categorizar filmes por conceitos filosóficos.',
+                money: 'Assinatura Simbólica (R$ 9,90) ou Doações',
+                diff: 'Sua bagagem intelectual nas sinopses e organização.',
+                data: [50, 30, 80, 20] 
+            },
+            'C': {
+                title: 'Opção C: O "Gospel/Católico Hub" (Alta Escala)',
+                desc: 'Agrega pregadores, clipes e estudos bíblicos em uma interface limpa, sem as distrações e "shorts" aleatórios do YouTube. Foco em segurança familiar.',
+                money: 'Freemium + AdSense + Produtos Afiliados',
+                diff: 'Ambiente seguro (Brand Safety) para a família.',
+                data: [30, 95, 70, 40]
+            }
+        };
+
+        let currentNicheChart = null;
+        let revenueChart = null;
+
+        // --- Chart Initialization ---
+        function initCharts() {
+            // 1. Radar Chart for Niche Comparison
+            const ctxRadar = document.getElementById('nicheRadarChart').getContext('2d');
+            currentNicheChart = new Chart(ctxRadar, {
+                type: 'radar',
+                data: {
+                    labels: ['Facilidade Operacional', 'Escalabilidade', 'Potencial $', 'Segurança Jurídica'],
+                    datasets: [{
+                        label: 'Análise Estratégica',
+                        data: niches['A'].data,
+                        fill: true,
+                        backgroundColor: 'rgba(234, 88, 12, 0.2)',
+                        borderColor: 'rgb(234, 88, 12)',
+                        pointBackgroundColor: 'rgb(234, 88, 12)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgb(234, 88, 12)'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: { color: '#e7e5e4' },
+                            grid: { color: '#e7e5e4' },
+                            pointLabels: { font: { size: 12 }, color: '#57534e' },
+                            suggestedMin: 0,
+                            suggestedMax: 100
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+
+            // 2. Revenue Breakdown Chart (Donut)
+            const ctxRev = document.getElementById('revenueChart').getContext('2d');
+            revenueChart = new Chart(ctxRev, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Ads Locais (Fixo)', 'AdSense (Dólar)', 'Afiliados (Comissão)'],
+                    datasets: [{
+                        data: [70, 20, 10], // Initial mix for Option A
+                        backgroundColor: [
+                            '#ea580c', // Orange
+                            '#f59e0b', // Amber
+                            '#44403c'  // Stone Dark
+                        ],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.label + ': ' + context.raw + '%';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // --- Interaction Logic ---
+
+        function selectNiche(id) {
+            // Update UI Styling
+            ['A', 'B', 'C'].forEach(n => {
+                const btn = document.getElementById(`btn-niche-${n}`);
+                if (n === id) {
+                    btn.classList.add('border-orange-500', 'bg-orange-50');
+                    btn.classList.remove('border-stone-200', 'border-transparent', 'bg-white');
+                } else {
+                    btn.classList.remove('border-orange-500', 'bg-orange-50');
+                    btn.classList.add('bg-white');
+                    if(n === 'A') btn.classList.add('border-stone-200'); // Keep border for A as default
+                    else btn.classList.add('border-transparent');
+                }
+            });
+
+            // Update Text Content
+            const data = niches[id];
+            document.getElementById('niche-title').textContent = data.title;
+            document.getElementById('niche-desc').textContent = data.desc;
+            document.getElementById('niche-money').textContent = data.money;
+            document.getElementById('niche-diff').textContent = data.diff;
+
+            // Update Radar Chart
+            currentNicheChart.data.datasets[0].data = data.data;
+            currentNicheChart.update();
+
+            // Update Revenue Mix Chart Suggestion (Just simulating different mixes)
+            let mix = [70, 20, 10]; // A
+            if (id === 'B') mix = [10, 20, 70]; // High Affiliate/Donation
+            if (id === 'C') mix = [20, 60, 20]; // High AdSense
+            
+            revenueChart.data.datasets[0].data = mix;
+            revenueChart.update();
+        }
+
+        function updateCalculator() {
+            const advertisers = parseInt(document.getElementById('advertisers').value);
+            const price = parseFloat(document.getElementById('price').value);
+            
+            document.getElementById('advertisers-val').textContent = advertisers;
+            
+            const total = advertisers * price;
+            
+            // Format currency
+            const formatter = new Intl.NumberFormat('pt-BR', {
+                style: 'decimal',
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+            
+            document.getElementById('total-revenue').textContent = formatter.format(total);
+        }
+
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // --- Event Listeners ---
+        document.addEventListener('DOMContentLoaded', () => {
+            initCharts();
+            selectNiche('A'); // Default selection
+            
+            // Calculator listeners
+            document.getElementById('advertisers').addEventListener('input', updateCalculator);
+            document.getElementById('price').addEventListener('input', updateCalculator);
+        });
+
+    </script>
+</body>
+</html>
